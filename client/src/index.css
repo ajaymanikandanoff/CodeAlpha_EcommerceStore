@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page: #f7f5f0;
+    --surface: #ffffff;
+    --surface-muted: #eeece6;
+    --text: #0d1218;
+    --text-muted: #566575;
+    --line: rgba(13, 18, 24, 0.1);
+  }
+
+  .dark {
+    --page: #0b1015;
+    --surface: #121922;
+    --surface-muted: #1a232e;
+    --text: #f3f4f6;
+    --text-muted: #9aa7b5;
+    --line: rgba(255, 255, 255, 0.09);
+  }
+
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-[var(--page)] font-sans text-[var(--text)] antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 80% -10%, rgba(219, 186, 121, 0.1), transparent 42%);
+  }
+
+  ::selection {
+    background: rgba(219, 186, 121, 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 133, 150, 0.35);
+    border-radius: 999px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-[-0.03em];
+  }
+
+  input, textarea, select, button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .surface {
+    background: var(--surface);
+  }
+
+  .surface-muted {
+    background: var(--surface-muted);
+  }
+
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.28em] text-champagne-600 dark:text-champagne-300;
+  }
+
+  .card {
+    @apply rounded-3xl border border-black/[.06] surface shadow-soft dark:border-white/[.07];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-ink-950;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink-950 text-white hover:bg-champagne-500 hover:text-ink-950 dark:bg-champagne-300 dark:text-ink-950 dark:hover:bg-champagne-200;
+  }
+
+  .btn-secondary {
+    @apply btn border border-black/10 bg-transparent text-[var(--text)] hover:border-champagne-400 hover:bg-champagne-50 dark:border-white/15 dark:hover:bg-white/5;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/10;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm text-ink-950 outline-none transition placeholder:text-ink-400 focus:border-champagne-400 focus:ring-4 focus:ring-champagne-300/15 dark:border-white/10 dark:bg-white/[.04] dark:text-white dark:placeholder:text-ink-500;
+  }
+
+  .label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .section {
+    @apply py-16 sm:py-24;
+  }
+
+  .divider {
+    @apply h-px w-full bg-black/[.06] dark:bg-white/[.08];
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-2xl bg-black/[.06] dark:bg-white/[.06];
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/10;
+  }
+
+  .glass {
+    @apply border border-white/20 bg-white/10 backdrop-blur-xl;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}

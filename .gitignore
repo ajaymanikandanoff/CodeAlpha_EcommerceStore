@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build output
+dist/
+build/
+**/dist/
+**/build/
+
+# Runtime data
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+npm-debug.log*
+coverage/
+**/coverage/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Git
+*.orig
+*.rej
+
+# TypeScript
+*.tsbuildinfo
