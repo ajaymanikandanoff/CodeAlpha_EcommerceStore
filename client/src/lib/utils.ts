@@ -18,10 +18,21 @@ export function formatDate(value?: string, options?: Intl.DateTimeFormatOptions)
   return new Intl.DateTimeFormat('en-US', options ?? { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value))
 }
 
+const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const apiOrigin = apiBaseUrl.endsWith('/api') ? apiBaseUrl.slice(0, -4) : apiBaseUrl
+
+export function resolveMediaUrl(url?: string | null): string {
+  if (!url) return '/placeholder.svg'
+  if (url.startsWith('/uploads/') && apiOrigin) {
+    return `${apiOrigin}${url}`
+  }
+  return url
+}
+
 export function productImage(product?: Product | null, index = 0): string {
   if (!product) return '/placeholder.svg'
   const image = product.images?.[index] ?? product.images?.[0]
-  return image || '/placeholder.svg'
+  return resolveMediaUrl(image)
 }
 
 export function slugify(value: string): string {

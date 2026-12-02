@@ -9,7 +9,7 @@ import { Pagination } from '@/components/ui/Pagination'
 import { EmptyState } from '@/components/ui/States'
 import { PageLoader } from '@/components/ui/PageLoader'
 import { ErrorState } from '@/components/ui/States'
-import { formatDate, formatPrice, productImage, statusColor } from '@/lib/utils'
+import { formatDate, formatPrice, productImage, resolveMediaUrl, statusColor } from '@/lib/utils'
 
 const statuses: Array<'all' | OrderStatus> = ['all', 'pending', 'processing', 'shipped', 'delivered', 'cancelled']
 
@@ -85,7 +85,7 @@ export default function OrderHistory() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <div className="flex -space-x-3">
                     {order.items.slice(0, 4).map((item, idx) => (
-                      <img key={idx} src={item.image || productImage(item.product as never)} alt="" className="h-11 w-11 rounded-xl border-2 border-[var(--surface)] object-cover" />
+                      <img key={idx} src={item.image ? resolveMediaUrl(item.image) : productImage(item.product as never)} alt="" className="h-11 w-11 rounded-xl border-2 border-[var(--surface)] object-cover" />
                     ))}
                   </div>
                   <p className="text-xs text-muted">{order.items.reduce((sum, item) => sum + item.quantity, 0)} items</p>

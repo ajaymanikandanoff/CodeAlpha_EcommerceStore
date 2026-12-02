@@ -315,11 +315,11 @@ CodeAlpha_EcommerceStore/
 ## Deployment notes
 
 1. Build both workspaces with `npm run build`.
-2. Serve `client/dist` as a static SPA with a fallback to `index.html`.
-3. Run `node server/dist/server.js` with production environment variables.
+2. Serve `client/dist` as a static SPA with a fallback to `index.html` (`client/vercel.json` is configured for Vercel).
+3. Run `node server/dist/index.js` (or `npm start` inside `server/`) with production environment variables (`render.yaml` is configured for Render).
 4. Use a managed MongoDB (Atlas) connection string and a strong `JWT_SECRET`.
-5. Configure `CLIENT_URL` to the deployed frontend origin.
-6. Uploaded images persist in `server/uploads`; for multi-instance hosting, replace local storage with object storage.
+5. Configure `CLIENT_URL` on Render to the deployed Vercel frontend origin (comma-separated if multiple) and `VITE_API_URL` on Vercel to `https://<your-render-service>.onrender.com/api`.
+6. Uploaded images persist in `server/uploads` on disk; on Render's free tier disk storage is ephemeral across redeploys/restarts, so replace local storage with object storage (e.g., Cloudinary/S3) if you need persistent admin uploads.
 
 ---
 

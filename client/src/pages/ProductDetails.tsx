@@ -27,7 +27,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Rating } from '@/components/ui/Rating'
 import { ProductGrid } from '@/components/product/ProductCard'
 import { QuantitySelector } from '@/components/ui/QuantitySelector'
-import { cn, discountPercent, formatDate, formatPrice, productImage } from '@/lib/utils'
+import { cn, discountPercent, formatDate, formatPrice, productImage, resolveMediaUrl } from '@/lib/utils'
 
 type Tab = 'story' | 'specs' | 'reviews'
 
@@ -80,7 +80,10 @@ export default function ProductDetails() {
     }
   }, [slug, viewProduct])
 
-  const images = useMemo(() => product?.images?.length ? product.images : ['/placeholder.svg'], [product])
+  const images = useMemo(
+    () => (product?.images?.length ? product.images.map((img) => resolveMediaUrl(img)) : ['/placeholder.svg']),
+    [product],
+  )
   const discount = product ? discountPercent(product) : 0
   const wished = product ? isWishlisted(product._id) : false
   const inStock = Number(product?.stock ?? 0) > 0

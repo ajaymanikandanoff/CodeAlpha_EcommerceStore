@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { Router } from 'express';
@@ -7,8 +8,11 @@ import { uploadImage } from '../controllers/uploadController.js';
 import { config } from '../config.js';
 import { AppError } from '../utils/errors.js';
 
+const uploadDir = path.resolve('uploads');
+fs.mkdirSync(uploadDir, { recursive: true });
+
 const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, path.resolve('uploads')),
+  destination: (_req, _file, cb) => cb(null, uploadDir),
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname || '').toLowerCase() || '.jpg';
     cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`);

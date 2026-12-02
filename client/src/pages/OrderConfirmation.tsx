@@ -6,7 +6,7 @@ import { orderApi } from '@/lib/api'
 import type { Order } from '@/types'
 import { PageLoader } from '@/components/ui/PageLoader'
 import { ErrorState } from '@/components/ui/States'
-import { formatDate, formatPrice, productImage } from '@/lib/utils'
+import { formatDate, formatPrice, productImage, resolveMediaUrl } from '@/lib/utils'
 import { Badge } from '@/components/ui/Badge'
 
 export default function OrderConfirmation() {
@@ -53,7 +53,7 @@ export default function OrderConfirmation() {
           <div className="space-y-4">
             {order.items.map((item, i) => (
               <div key={i} className="flex items-center gap-4">
-                <img src={item.image || productImage(item.product as never)} alt="" className="h-16 w-16 rounded-xl object-cover" />
+                <img src={item.image ? resolveMediaUrl(item.image) : productImage(item.product as never)} alt="" className="h-16 w-16 rounded-xl object-cover" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{item.name}</p>
                   <p className="text-xs text-muted">Qty {item.quantity} · {formatPrice(item.price)}</p>

@@ -10,7 +10,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { Badge } from '@/components/ui/Badge'
 import { EmptyState } from '@/components/ui/States'
 import { PageLoader } from '@/components/ui/PageLoader'
-import { formatDate, formatPrice, productImage, statusColor } from '@/lib/utils'
+import { formatDate, formatPrice, productImage, resolveMediaUrl, statusColor } from '@/lib/utils'
 
 const flow = ['pending', 'processing', 'shipped', 'delivered']
 
@@ -145,7 +145,7 @@ export default function OrderTracking() {
               <div className="mt-5 space-y-4">
                 {order.items.map((item, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <img src={item.image || productImage(item.product as never)} alt="" className="h-14 w-14 rounded-xl object-cover" />
+                    <img src={item.image ? resolveMediaUrl(item.image) : productImage(item.product as never)} alt="" className="h-14 w-14 rounded-xl object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-semibold">{item.name}</p>
                       <p className="text-[11px] text-muted">Qty {item.quantity}</p>
